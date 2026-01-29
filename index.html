@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai Culture | The Royal Elixir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. LUXURY DESIGN SYSTEM --- */
+        :root {
+            --bg-dark: #0f0c0c;
+            --gold-primary: #D4AF37;
+            --gold-light: #F9E79F;
+            --gold-dim: #8a6e2f;
+            --text-main: #EAECEE;
+            --text-muted: #B3B6B7;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --container-width: 1200px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 15% 50%, rgba(62, 39, 35, 0.4), transparent 50%),
+                        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.08), transparent 50%),
+                        var(--bg-dark);
+        }
+
+        /* --- LOGO INTEGRATION STYLES --- */
+        .brand-logo {
+            mix-blend-mode: lighten; 
+            display: block;
+        }
+        
+        /* Header Logo Sizing */
+        .nav-logo-img {
+            height: 90px; 
+            width: auto;
+        }
+
+        /* Footer Logo Sizing */
+        .footer-logo-img {
+            height: 140px; 
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        /* Signature/Sprinkled Logo Sizing */
+        .signature-logo-img {
+            height: 180px; 
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+
+        /* --- PARTICLES --- */
+        #particle-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .particle {
+            position: absolute; background: var(--gold-primary);
+            box-shadow: 0 0 10px var(--gold-primary); border-radius: 50%;
+            opacity: 0; animation: floatUp linear infinite;
+        }
+        .particle.spice { width: 3px; height: 6px; background: var(--gold-light); }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1); opacity: 0; }
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 60px; 
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(15, 12, 12, 0.8); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .logo-container { 
+            display: flex;
+            align-items: center;
+        }
+        nav ul { display: flex; list-style: none; gap: 50px; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; transition: color 0.4s; }
+        nav a:hover { color: var(--gold-primary); }
+        /* --- COMING SOON BANNER --- */
+.coming-soon-badge {
+    display: inline-block;
+    margin-bottom: 40px;
+    padding: 12px 36px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    background: rgba(15, 12, 12, 0.6);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 0 30px rgba(212, 175, 55, 0.25),
+        inset 0 0 20px rgba(212, 175, 55, 0.08);
+    animation: fadeInUp 1s ease forwards 0.2s;
+}
+
+.coming-soon-badge span {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold-primary);
+}
+
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; z-index: 1; padding: 0 20px;
+        }
+        .hero h1 {
+            font-family: var(--font-display); font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dim) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            opacity: 0; animation: fadeInScale 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
+        }
+        .btn-primary {
+            padding: 20px 60px; background: transparent; color: var(--gold-primary); text-decoration: none;
+            font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.5s ease; opacity: 0; animation: fadeInUp 1s ease forwards 1s;
+        }
+        .btn-primary:hover { border-color: var(--gold-primary); box-shadow: 0 0 30px rgba(212, 175, 55, 0.2); background: rgba(212, 175, 55, 0.05); }
+
+        /* --- ABOUT SECTION --- */
+        .about-section {
+            padding: 150px 20px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* The Gold Thread Line */
+        .gold-thread {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--gold-primary));
+            margin: 0 auto 40px auto;
+        }
+
+        .about-eyebrow {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--gold-dim);
+            margin-bottom: 30px;
+        }
+
+        .about-headline {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--text-main);
+            line-height: 1.3;
+            margin-bottom: 50px;
+        }
+
+        .about-headline span {
+            color: var(--gold-primary);
+            font-style: italic;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 2;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .signature-wrapper {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* --- SHOP SECTION --- */
+        .shop-section { 
+            padding: 100px 5%; 
+            position: relative; 
+            z-index: 2; 
+            max-width: var(--container-width);
+            margin: 0 auto;
+        }
+        .section-header { text-align: center; margin-bottom: 150px; }
+        .section-title { font-family: var(--font-display); font-size: 3rem; color: var(--text-main); }
+        .section-decoration { display: block; width: 1px; height: 80px; background: linear-gradient(to bottom, var(--gold-primary), transparent); margin: 0 auto 30px auto; }
+        .product-stack { display: flex; flex-direction: column; gap: 150px; }
+        .product-item { display: flex; align-items: center; justify-content: center; position: relative; min-height: 500px; }
+        .product-item:nth-child(even) { flex-direction: row-reverse; }
+        
+        .p-image-wrapper { flex: 1.2; height: 600px; position: relative; overflow: hidden; z-index: 1; border: 1px solid rgba(212, 175, 55, 0.1); }
+        .p-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 10s ease;
+}
+
+        .img-cardamom { background: linear-gradient(45deg, #1b2e23, #0f1a14); }
+        .img-masala { background: linear-gradient(45deg, #3e2723, #261714); }
+        .img-ginger { background: linear-gradient(45deg, #423624, #292014); }
+        .product-item:hover .p-image { transform: scale(1.1); }
+
+        .p-content { flex: 1; background: rgba(15, 12, 12, 0.6); backdrop-filter: blur(15px); padding: 60px; border: 1px solid rgba(255, 255, 255, 0.08); border-top: 1px solid rgba(212, 175, 55, 0.3); z-index: 2; margin-left: -80px; box-shadow: 0 30px 60px rgba(0,0,0,0.5); transition: transform 0.5s ease; }
+        .product-item:nth-child(even) .p-content { margin-left: 0; margin-right: -80px; text-align: right; }
+        .product-item:nth-child(even) .p-content .product-desc { margin-left: auto; }
+        .product-item:hover .p-content { transform: translateY(-10px); border-color: var(--gold-primary); }
+
+        .p-num { font-family: var(--font-display); font-size: 5rem; color: rgba(255,255,255,0.03); position: absolute; top: 20px; right: 30px; line-height: 1; }
+        .product-item:nth-child(even) .p-num { left: 30px; right: auto; }
+        .p-title { font-family: var(--font-display); font-size: 2.5rem; color: var(--text-main); margin-bottom: 10px; }
+        .p-price { color: var(--gold-primary); font-family: var(--font-body); font-size: 1.2rem; margin-bottom: 30px; letter-spacing: 2px; }
+        .p-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.8; max-width: 400px; }
+        .btn-add-minimal { background: none; border: none; border-bottom: 1px solid var(--gold-primary); color: var(--text-main); padding-bottom: 10px; font-family: var(--font-body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; cursor: pointer; transition: all 0.3s; }
+        .btn-add-minimal:hover { color: var(--gold-primary); padding-bottom: 15px; }
+
+        /* --- CONTACT PLACEHOLDER --- */
+        .contact-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(to top, rgba(212, 175, 55, 0.05), transparent);
+        }
+        .contact-text {
+            color: var(--text-muted);
+            margin: 20px auto 40px auto;
+            max-width: 500px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- FOOTER --- */
+        footer { background-color: #050404; color: var(--text-muted); text-align: center; padding: 100px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 0; display: flex; flex-direction: column; align-items: center; }
+        
+        @media (max-width: 900px) {
+            .product-item, .product-item:nth-child(even) { flex-direction: column; min-height: auto; margin-bottom: 80px; }
+            .p-image-wrapper { width: 100%; height: 400px; flex: none; }
+            .p-content, .product-item:nth-child(even) .p-content { margin: -50px 20px 0 20px; width: auto; text-align: center; }
+            .p-desc, .product-item:nth-child(even) .p-content .product-desc { margin: 0 auto 30px auto; }
+            .p-num { display: none; }
+            header { padding: 15px 20px; }
+        }
+
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+
+        /* =========================================================
+   🔥 EXTREME LUXURY POLISH — NON-DESTRUCTIVE ENHANCEMENTS
+   ========================================================= */
+
+/* --- GLOBAL ATMOSPHERE BOOST --- */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(212,175,55,0.12), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(212,175,55,0.08), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- HERO: CINEMATIC PRESENCE --- */
+.hero h1 {
+    text-shadow:
+        0 10px 40px rgba(212,175,55,0.25),
+        0 0 80px rgba(212,175,55,0.15);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.6));
+    pointer-events: none;
+}
+
+/* --- BUTTONS: SENSUAL FEEDBACK --- */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(212,175,55,0.25),
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+}
+
+.btn-primary:hover::before {
+    transform: translateX(120%);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+/* --- HEADER: PREMIUM GLASS --- */
+header {
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* --- PRODUCT CARDS: DEEPER, SEXIER --- */
+.product-item {
+    perspective: 1200px;
+}
+
+.product-item:hover .p-image-wrapper {
+    transform: rotateY(3deg) scale(1.02);
+}
+
+.p-image-wrapper {
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow:
+        0 40px 120px rgba(0,0,0,0.7),
+        inset 0 0 80px rgba(212,175,55,0.05);
+}
+
+/* --- PRODUCT CONTENT: LIQUID GOLD EDGE --- */
+.p-content {
+    position: relative;
+}
+
+.p-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(212,175,55,0.15),
+        transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+}
+
+.product-item:hover .p-content::before {
+    opacity: 1;
+}
+
+/* --- PRODUCT TITLES: MORE AUTHORITY --- */
+.p-title {
+    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* --- PRICES: JEWEL-LIKE --- */
+.p-price {
+    text-shadow:
+        0 0 15px rgba(212,175,55,0.4),
+        0 0 30px rgba(212,175,55,0.2);
+}
+
+/* --- ADD TO CART: TACTILE --- */
+.btn-add-minimal {
+    position: relative;
+}
+
+.btn-add-minimal::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 1px;
+    background: var(--gold-light);
+    transition: width 0.4s ease;
+}
+
+.btn-add-minimal:hover::after {
+    width: 100%;
+}
+
+/* --- ABOUT SECTION: SOFTER, INTIMATE --- */
+.about-text {
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+/* --- FOOTER: DARK LUXURY --- */
+footer {
+    background:
+        radial-gradient(circle at top, rgba(212,175,55,0.08), transparent 40%),
+        #050404;
+}
+
+/* --- PARTICLES: MORE GLOW --- */
+.particle {
+    filter: blur(0.3px);
+}
+
+    </style>
+</head>
+<body>
+
+    <div id="particle-container"></div>
+
+    <header>
+        <div class="logo-container">
+            <a href="#">
+                <img src="Chai_Culture_Logo.jpg" alt="Chai Culture" class="brand-logo nav-logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="coming-soon-badge">
+    <span>Coming Soon</span>
+</div>
+
+        <h1>Brew the <br><i>Royal</i> Tradition</h1>
+        <a href="#about" class="btn-primary">Scroll to Discover</a>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="gold-thread"></div>
+            <span class="about-eyebrow">The Origin</span>
+            <h2 class="about-headline">Authenticity,<br> <span>Decanted.</span></h2>
+            <p class="about-text">
+                Chai Culture is not merely a brand; it is a ritual steeped in the opulence of India's royal courts. 
+                Born from a desire to reclaim the lost art of the brew, we curate a premium Indian chai experience 
+                inspired by royal heritage, unyielding warmth, and absolute authenticity. 
+                <br><br>
+                We do not simply blend tea; we preserve a legacy. Each leaf is a testament to the Maharajas who 
+                understood that chai is not a drink, but a moment of suspended time—a liquid velvet that warms the soul.
+            </p>
+            <div class="signature-wrapper">
+                <img src="Chai_Culture_Logo.jpg" alt="Chai Culture Seal" class="brand-logo signature-logo-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="shop-section">
+        <div class="section-header">
+            <span class="section-decoration"></span>
+            <h2 class="section-title">The Master Collection</h2>
+        </div>
+        
+        <div class="product-stack">
+            
+            <div class="product-item">
+                <div class="p-image-wrapper">
+                    <img src="rcb.png" alt="Royal Cardamom Bloom" class="p-image img-cardamom">
+
+                </div>
+                <div class="p-content">
+                    <div class="p-num">01</div>
+                    <h3 class="p-title">Royal Cardamom</h3>
+                    <p class="p-price">$48.00 USD</p>
+                    <p class="p-desc">A regal intervention. Hand-picked green cardamom pods blended with premium Assam tea leaves for the discerning palate.</p>
+                    <button class="btn-add-minimal" onclick="addToCart('Royal Cardamom Bloom')">Add to Cart &rarr;</button>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="p-image-wrapper">
+                    <img src="mhs.png" alt="Masala Heritage Fusion" class="p-image img-masala">
+
+                </div>
+                <div class="p-content">
+                    <div class="p-num">02</div>
+                    <h3 class="p-title">Masala Fusion</h3>
+                    <p class="p-price">$48.00 USD</p>
+                    <p class="p-desc">The warmth of history. A timeless symphony of seven warming spices and robust black tea, capturing the soul of India.</p>
+                    <button class="btn-add-minimal" onclick="addToCart('Masala Heritage Fusion')">Add to Cart &larr;</button>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="p-image-wrapper">
+                    <img src="zga.png" alt="Zesty Ginger Elixir" class="p-image img-ginger">
+
+                </div>
+                <div class="p-content">
+                    <div class="p-num">03</div>
+                    <h3 class="p-title">Ginger Elixir</h3>
+                    <p class="p-price">$48.00 USD</p>
+                    <p class="p-desc">Awaken the senses. The sharp, sophisticated bite of sun-dried ginger root, balanced by smooth earthy notes.</p>
+                    <button class="btn-add-minimal" onclick="addToCart('Zesty Ginger Elixir')">Add to Cart &rarr;</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <span class="section-decoration"></span>
+            <h2 class="section-title">Inquire</h2>
+            <p class="contact-text">For private commissions and royal service, please reach out.</p>
+            <a href="mailto:contact@chaiculture.com" class="btn-primary">Get in Touch</a>
+        </div>
+    </section>
+
+    <footer>
+        <img src="Chai_Culture_Logo.jpg" alt="Chai Culture" class="brand-logo footer-logo-img">
+        <p style="letter-spacing: 4px; text-transform: uppercase; font-size: 0.75rem; color: var(--gold-primary); margin-top: 20px;">Purveyors of Fine Tea</p>
+        <div class="copyright" style="margin-top: 40px; font-size: 0.7rem; opacity: 0.5;">
+            &copy; 2026 CHAI CULTURE. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        function addToCart(productName) {
+            console.log(`User added ${productName} to cart.`);
+            alert(`✨ Exquisite Choice.\n\n"${productName}" has been added to your selection.`);
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particle-container');
+            const particleCount = 60;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                const isSpice = Math.random() > 0.7;
+                particle.classList.add('particle');
+                particle.classList.add(isSpice ? 'spice' : 'dust');
+                const left = Math.random() * 100; 
+                const duration = Math.random() * 20 + 15; 
+                const delay = Math.random() * 15; 
+                const size = Math.random() * 4 + 1; 
+                particle.style.left = `${left}vw`;
+                particle.style.width = isSpice ? `${size/2}px` : `${size}px`;
+                particle.style.height = isSpice ? `${size*3}px` : `${size}px`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `-${delay}s`;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+    </script>
+</body>
+</html>
